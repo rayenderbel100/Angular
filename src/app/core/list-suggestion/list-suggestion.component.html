@@ -1,0 +1,44 @@
+<h2>Liste des suggestions</h2>
+
+<!-- Two-way binding -->
+<input
+  type="text"
+  placeholder="Rechercher une suggestion"
+  [(ngModel)]="searchText"
+>
+
+<div *ngFor="let s of filteredSuggestions()">
+
+  <h3>{{ s.title }}</h3> <!-- Interpolation -->
+
+  <p>{{ s.description }}</p>
+  <small>{{ s.category }} | {{ s.date | date:'dd MMM yyyy' }}</small>
+
+  <!-- NgIf -->
+  <p [ngClass]="s.status">
+    {{ s.status }}
+  </p>
+
+  <!-- Boutons cachés si refusée -->
+  <div *ngIf="s.status !== 'refusee'">
+
+    <!-- Event binding -->
+    <button (click)="likeSuggestion(s)">
+      👍 Like {{ s.nbLikes }}
+    </button>
+
+    <button (click)="addToFavorites(s)">
+      ❤️ Ajouter aux favoris
+    </button>
+
+  </div>
+
+  <hr>
+</div>
+
+<h3>Favoris</h3>
+<ul>
+  <li *ngFor="let f of favorites">
+    {{ f.title }}
+  </li>
+</ul>
